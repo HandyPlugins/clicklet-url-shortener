@@ -44,7 +44,6 @@ class Install {
 	 */
 	public static function activate() {
 		self::install();
-		Retention::schedule();
 
 		if ( Settings::get( 'fast_path' ) ) {
 			FastPath::install();
@@ -99,12 +98,11 @@ class Install {
 
 		switch_to_blog( $site->blog_id );
 		self::install();
-		Retention::schedule();
 		restore_current_blog();
 	}
 
 	/**
-	 * Create tables and options for the current site.
+	 * Create tables, options and the cron job for the current site.
 	 *
 	 * @return void
 	 */
@@ -114,5 +112,6 @@ class Install {
 		add_option( self::SECRET_OPTION, wp_generate_password( 64, true, true ), '', true );
 		add_option( Settings::OPTION, Settings::defaults(), '', true );
 		update_option( self::DB_VERSION_OPTION, Schema::VERSION, true );
+		Retention::schedule();
 	}
 }

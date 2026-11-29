@@ -10,12 +10,14 @@ namespace Clicklet\Tests;
 use Clicklet\Install;
 use Clicklet\Redirect\FastPath;
 use Clicklet\Schema;
+use Clicklet\Tracking\Retention;
 use Clicklet\Uninstall;
 
 /**
  * Runs with WP_MULTISITE=1; skipped on single sites.
  *
  * @covers \Clicklet\Install::install_new_site
+ * @covers \Clicklet\Install::maybe_upgrade
  * @covers \Clicklet\Uninstall
  */
 class MultisiteTest extends TestCase {
@@ -84,5 +86,24 @@ class MultisiteTest extends TestCase {
 		$this->assertTrue( $this->exists( Schema::table( 'links' ) ), 'Sites that keep data keep it.' );
 
 		update_site_option( 'active_sitewide_plugins', [] );
+	}
+
+	/**
+	 * Sites that existed before a network activation are installed on their
+	 * first request, and get the retention cron job like the others.
+	 */
+	public function test_lazy_install_schedules_retention() {
+		$site_id = self::factory()->blog->create();
+
+		switch_to_blog( $site_id );
+		// A site the plugin has not run on yet.
+		delete_option( Install::DB_VERSION_OPTION );
+		wp_clear_scheduled_hook( Retention::HOOK );
+
+		( new Install() )->maybe_upgrade();
+
+		$this->assertTrue( Install::is_installed() );
+		$this->assertNotFalse( wp_next_scheduled( Retention::HOOK ) );
+		restore_current_blog();
 	}
 }
