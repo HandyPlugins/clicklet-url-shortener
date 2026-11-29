@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Clicklet URL Shortener
  * Description:       Fast, self-hosted URL shortener with privacy-friendly click tracking.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            HandyPlugins
@@ -27,7 +27,7 @@ namespace Clicklet;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CLICKLET_VERSION', '1.0.0' );
+define( 'CLICKLET_VERSION', '1.0.1' );
 define( 'CLICKLET_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/autoload.php';
