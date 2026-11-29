@@ -2,9 +2,9 @@
 Contributors:      handyplugins, m_uysl
 Tags:              url shortener, short links, link tracking, affiliate links, redirect
 Requires at least: 6.5
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,10 @@ The scripts in `dist/` are built from the readable sources in `assets/js/`, whic
 5. Settings: privacy-friendly tracking, data retention and the optional fast path.
 
 == Changelog ==
+
+= 1.0.1 (November 29, 2026) =
+* Fix: On a network activation, sites that already existed did not get the daily job that deletes old click details, so the data retention setting had no effect there.
+* Tested with WordPress 7.2.
 
 = 1.0.0 (October 25, 2026) =
 * Initial release.
